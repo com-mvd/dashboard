@@ -141,6 +141,7 @@ tr.cr{cursor:pointer}
 .tchead{display:flex;align-items:center;justify-content:space-between;padding:.55rem .875rem;background:#f8fafc;border-bottom:1px solid #e2e8f0}
 .tchead-l{font-size:12px;font-weight:700;color:#475569}
 .tchead-r{font-size:11px;color:#94a3b8}
+.cov-table-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
 .ei{font-size:12px;color:#cbd5e1;transition:transform .2s;display:inline-block}
 .ei.open{transform:rotate(180deg)}
 .bst{height:7px;border-radius:4px;overflow:hidden;display:flex;gap:1px;flex:1;min-width:50px;background:#f0f2f5}
@@ -387,7 +388,10 @@ html body.page-zona-limpia .fbar{display:grid;grid-template-columns:repeat(7,min
       <div class="tcard" style="margin-bottom:1rem">
         <div class="tchead">
           <div class="tchead-l">Circuitos</div>
-          <div class="tchead-r" id="cct"></div>
+          <div class="cov-table-actions">
+            <span class="tchead-r" id="cct"></span>
+            <button type="button" class="btn-back" id="cov-sort" aria-controls="tw-cov" onclick="invertirOrdenCobertura()">Ordenar por menos atendidos</button>
+          </div>
         </div>
         <div id="tw-cov"></div>
       </div>
@@ -1026,15 +1030,28 @@ function getTopRec(circ,n){
   return new Set(pairs.slice(0,n).map(p=>p[0]));
 }
 
+let coberturaAscendente=false;
+function invertirOrdenCobertura(){
+  coberturaAscendente=!coberturaAscendente;
+  rCov();
+}
+
 function rCov(){
   const vis=cVis(FILT2);const circs=gAC();
   let tc=0,at=0,tv=0,tr=0;const bt=[0,0,0,0];
-  circs.forEach(c=>{
-    Object.keys(UNI[c].conts).forEach(id=>{
+  const filas=circs.map(c=>{
+    const ids=Object.keys(UNI[c].conts);
+    const tot=ids.length;
+    const b=[0,0,0,0];
+    ids.forEach(id=>{
       tc++;const v=(vis[c]&&vis[c][id])||0;
-      if(v>0)at++;tv+=v;bt[bi(v)]++;
+      if(v>0)at++;tv+=v;
+      const tramo=bi(v);
+      bt[tramo]++;b[tramo]++;
     });
     if(hasRec&&REC[c])Object.values(REC[c]).forEach(n=>tr+=n);
+    const cp=tot?Math.round((tot-b[0])/tot*100):0;
+    return {c,tot,b,cp};
   });
   const pct=tc?Math.round(at/tc*100):0;
   const segsC=bt.map((n,i)=>n?`<div class="cseg" style="flex:${n};background:${COLS_COB[i]}"></div>`:'').join('');
@@ -1046,13 +1063,12 @@ function rCov(){
     ${hasRec?`<div class="kpi o"><div class="kl">Reclamos</div><div class="kv">${tr.toLocaleString()}</div><div class="ks">en período</div></div>`
     :`<div class="kpi"><div class="kl">Visitas totales</div><div class="kv">${tv.toLocaleString()}</div><div class="ks">en el período</div></div>`}`;
   document.getElementById('cct').textContent=circs.length+' circuito'+(circs.length!==1?'s':'');
+  document.getElementById('cov-sort').textContent=coberturaAscendente?'Ordenar por más atendidos':'Ordenar por menos atendidos';
   if(!circs.length){document.getElementById('tw-cov').innerHTML='<div style="padding:1.5rem;text-align:center;font-size:13px;color:#94a3b8">Sin datos.</div>';return;}
   let h=`<table><colgroup><col style="width:82px"><col style="width:76px"><col style="width:50px"><col>${hasRec?'<col style="width:72px">':''}<col style="width:32px"></colgroup>
-  <thead><tr><th>Circuito</th><th>Municipio</th><th>Cont.</th><th>Distribución</th>${hasRec?'<th>Reclamos</th>':''}<th></th></tr></thead><tbody>`;
-  circs.forEach(c=>{
-    const ids=Object.keys(UNI[c].conts);const tot=ids.length;const b=[0,0,0,0];
-    ids.forEach(id=>{const v=(vis[c]&&vis[c][id])||0;b[bi(v)]++;});
-    const cp=tot?Math.round((tot-b[0])/tot*100):0;
+  <thead><tr><th>Circuito</th><th>Municipio</th><th>Cont.</th><th aria-sort="${coberturaAscendente?'ascending':'descending'}">Distribución</th>${hasRec?'<th>Reclamos</th>':''}<th></th></tr></thead><tbody>`;
+  filas.sort((a,b)=>coberturaAscendente?a.cp-b.cp:b.cp-a.cp);
+  filas.forEach(({c,tot,b,cp})=>{
     const sg=b.map((n,i)=>n?`<div class="bs" style="flex:${n};background:${COLS_COB[i]}"></div>`:'').join('');
     const recTotal=hasRec&&REC[c]?Object.values(REC[c]).reduce((a,x)=>a+x,0):0;
     const recCell=hasRec?`<td style="font-size:12px;color:#d97706;font-weight:700">${recTotal>0?recTotal:'—'}</td>`:'';
