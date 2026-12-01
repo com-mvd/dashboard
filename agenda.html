@@ -200,7 +200,7 @@ body.cargando main > section{display:none}
 
 /* ---------- tabla situación actual ---------- */
 .tablewrap{overflow:auto;border-radius:var(--radius)}
-table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:720px}
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:940px}
 table.grid th{
   background:#f8fafc;color:var(--navy);
   font-size:12.5px;font-weight:700;text-align:center;
@@ -407,6 +407,8 @@ svg{display:block;width:100%;height:auto}
               <th scope="col">Tercera<br>intervención</th>
               <th scope="col">Cuarta<br>intervención</th>
               <th scope="col">Quinta<br>intervención</th>
+              <th scope="col">Sexta<br>intervención</th>
+              <th scope="col">Séptima<br>intervención</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -556,7 +558,7 @@ const CONFIG = {
   ],
 
   /* cantidad de columnas de intervención de la tabla */
-  intervenciones: 5,
+  intervenciones: 7,
 
   /* año que mide la sección 1 */
   anio: "2026",
