@@ -673,6 +673,13 @@
     }
 
     .chartbox { position: relative; padding: 16px 18px 8px; }
+    /* Descargar Excel (01/12/2026), igual que en Programas */
+    .exportar-detalle { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+    .excel-estado:empty { display: none; }
+    .excel-estado { color: var(--red); font-size: 12px; }
+    .descargar-excel { flex: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; }
+    .descargar-excel:hover { background: #f3f4f6; border-color: #d1d5db; }
+    .descargar-excel:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
     .chartbox svg { display: block; width: 100%; height: auto; }
     .axis { fill: var(--muted); font-size: 12.5px; font-weight: 500; }
     .axis.dia { font-size: 11.5px; }
@@ -1067,6 +1074,11 @@
             <div id="grafico-plantas"></div>
             <div class="tip" id="tip-plantas" role="tooltip"></div>
           </div>
+
+          <div class="exportar-detalle">
+            <span class="excel-estado" id="excel-plantas-estado" role="status"></span>
+            <button class="descargar-excel" id="excel-plantas" type="button">Descargar Excel</button>
+          </div>
         </section>
       </div>
     </section>
@@ -1074,6 +1086,7 @@
 
 
   <script src="https://unpkg.com/maplibre-gl@5.7.1/dist/maplibre-gl.js"></script>
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js"></script>
   <script src="assets/bases.js"></script>
   <script>
     const CONFIG = {
@@ -1970,6 +1983,38 @@
       );
     }
 
+    /* Excel de 3.5 Plantas de descarga: una fila por día del rango elegido con los kilos de cada planta y el total */
+    let PLANTAS_EXCEL = null;
+    function descargarPlantas() {
+      const { dias, desde, hasta, municipio } = PLANTAS_EXCEL;
+      const ddmmaaaa = f => f.slice(8, 10) + "/" + f.slice(5, 7) + "/" + f.slice(0, 4);
+      const kg = n => Math.round(n || 0);
+      const cabecera = ["Fecha", ...CONFIG.plantas.map(planta => planta.nombre + " (kg)"), "Total (kg)"];
+      const filas = dias.map(dia => {
+        const valores = CONFIG.plantas.map(planta => kg(dia[planta.key]));
+        return [ddmmaaaa(dia.fecha), ...valores, valores.reduce((a, b) => a + b, 0)];
+      });
+      const totales = cabecera.slice(1).map((_, i) => filas.reduce((suma, fila) => suma + fila[i + 1], 0));
+      const datos = [cabecera, ...filas, ["Total", ...totales]];
+      const hoja = XLSX.utils.aoa_to_sheet(datos);
+      hoja["!cols"] = [12, ...CONFIG.plantas.map(() => 16), 14].map(wch => ({ wch }));
+      const libro = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(libro, hoja, "Plantas de descarga");
+      const muni = municipio === "todos" ? "" : "-municipio-" + municipio.toLowerCase();
+      XLSX.writeFile(libro, `plantas-de-descarga-${desde}-a-${hasta}${muni}.xlsx`, { compression: true });
+    }
+    $("#excel-plantas").addEventListener("click", () => {
+      const estado = $("#excel-plantas-estado");
+      estado.textContent = "";
+      try {
+        if (!PLANTAS_EXCEL) throw new Error("Todavía no hay datos");
+        descargarPlantas();
+      } catch (error) {
+        estado.textContent = "No se pudo descargar el Excel.";
+        console.error(error);
+      }
+    });
+
     function renderPlantas() {
       const desde = $("#f-desde").value;
       const hasta = $("#f-hasta").value;
@@ -1977,6 +2022,7 @@
       if (!desde || !hasta || desde > hasta) return;
 
       const dias = kilosPorPlantaYDia(desde, hasta, municipio);
+      PLANTAS_EXCEL = { dias, desde, hasta, municipio };
       const totales = Object.fromEntries(CONFIG.plantas.map(planta => [
         planta.key,
         dias.reduce((suma, dia) => suma + (dia[planta.key] || 0), 0)
