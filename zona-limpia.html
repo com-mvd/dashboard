@@ -443,8 +443,9 @@ function getCol(r,n){const k=Object.keys(r).find(k=>k.toLowerCase()===n.toLowerC
 const CC={intervino:'#16a34a',limpio:'#0ea5e9',no_fue:'#dc2626'};
 const CC_GRIS='#94a3b8';
 const CL={intervino:'Intervino',limpio:'Ya limpio',no_fue:'No pudo/encontró'};
-const ECOLS={DG:'#6366f1',ROSADO:'#ec4899',TAYM:'#f59e0b','VOS CON VOZ':'#14b8a6','SALIR ADELANTE':'#8b5cf6',TESSA:'#64748b',EQUIPO:'#06b6d4',DINALI:'#0f766e',POLITICOR:'#e11d48',MOTOCARROS:'#ca8a04',CIEMSA:'#1b3f74'};
-const ELST=['DG','ROSADO','VOS CON VOZ','SALIR ADELANTE','TAYM','TESSA','EQUIPO','DINALI','POLITICOR'];
+const ECOLS={DG:'#6366f1',ROSADO:'#ec4899',TAYM:'#f59e0b','VOS CON VOZ':'#14b8a6','SALIR ADELANTE':'#8b5cf6',TESSA:'#64748b',EQUIPO:'#06b6d4',DINALI:'#0f766e',POLITICOR:'#e11d48',BADEREY:'#65a30d',MOTOCARROS:'#ca8a04',CIEMSA:'#1b3f74'};
+// 01/12/2026: BADEREY (empresa nueva, "BADEREY 1-012") y CIEMSA ("CIEMSA-042") salían como MOTOCARROS por no estar acá
+const ELST=['DG','ROSADO','VOS CON VOZ','SALIR ADELANTE','TAYM','TESSA','EQUIPO','DINALI','POLITICOR','BADEREY','CIEMSA'];
 const EMPRESA_POR_UNIDAD=new Map([
   ['DI.NA.LI-001','DINALI'],
   ['Edgar Alvarez-52','MOTOCARROS'],
