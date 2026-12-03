@@ -513,8 +513,9 @@ function teDe(p){
 }
 function tipoDe(p){
   if(p.zl)return /^DINALI/.test(p.u)?['🛵','Motocarro de Zona Limpia']:['🚛','Camión de Zona Limpia'];
-  if(p.per.bol)return ['🚛','Camión de bolsones'];
-  if(p.per.age||/voluminoso/i.test(p.nombre))return ['🚛','Agenda / voluminosos'];
+  if(p.fuera&&p.zlAct)return /^DINALI/i.test(p.nombre)?['🛵','Motocarro de Zona Limpia']:['🚛','Camión de Zona Limpia'];   // 03/12: unidades de ZL que no están en la planilla de asistencia
+  if(p.per.bol)return ['🛍️','Camión de bolsones'];   // 03/12, a pedido: distinto del camión de Zona Limpia
+  if(p.per.age||/voluminoso/i.test(p.nombre))return ['🚚','Agenda / voluminosos'];
   return ['🛵','Motocarro'];
 }
 /* Turno de hoy en ms (reloj de Montevideo). Un nocturno que cruza la medianoche, de madrugada, es el que empezó ayer. */
@@ -868,8 +869,8 @@ function mapa(vis){
   }
   const lbls=[],obst=[];
   const marker=(p,col,alert,op)=>{
-    const s=UI.sel===p.id,sz=s?40:(p.fuera?22:30),ic=tipoDe(p)[0];
-    const m=L.marker(p.pos,{icon:L.divIcon({className:'pm-w',html:`<div class="pm${p.approx?' ap':''}${alert?' alert':''}" style="--pc:${col};opacity:${op};font-size:${p.fuera?11:s?18:14}px"><span>${ic}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),keyboard:false,zIndexOffset:s?2000:alert?1000:0});
+    const s=UI.sel===p.id,sz=s?40:(p.fuera&&!p.zlAct?22:30),ic=tipoDe(p)[0];
+    const m=L.marker(p.pos,{icon:L.divIcon({className:'pm-w',html:`<div class="pm${p.approx?' ap':''}${alert?' alert':''}" style="--pc:${col};opacity:${op};font-size:${p.fuera&&!p.zlAct?11:s?18:14}px"><span>${ic}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),keyboard:false,zIndexOffset:s?2000:alert?1000:0});
     if(p.fuera){
       m.bindPopup(()=>popHtml(p),{className:'pop',closeButton:false,maxWidth:320,minWidth:230,offset:[0,-sz/2+6],autoPanPadding:[24,24]});
       m.on('popupopen',()=>{POP=p.id;marcarFila()});m.on('popupclose',()=>{if(!PINTANDO){POP=null;marcarFila()}});
@@ -879,7 +880,16 @@ function mapa(vis){
     if(!p.fuera&&['pocas','sin_tarea','parado'].includes(p.st)||UI.sel===p.id)lbls.push({p,sz,txt:p.corto||corto(p.nombre)});   // nombre solo a los que necesitan atención (y al seleccionado)
     m.addTo(LAY);pts.push(p.pos);if(s)selPts.push(p.pos);
   };
-  if(UI.fuera&&!UI.filtro&&!sel)for(const f of MODEL.fuera)if(f.pos)marker(f,cv('--off'),false,.85);
+  // 03/12, a pedido: faltaban camiones. Las bases traen unidades de Zona Limpia (POLTICOR, BADEREY, CIEMSA, Transportista…) que no están en la
+  // planilla de asistencia y quedaban en "fuera" sin dibujarse. Si cerraron algo de ZL en las últimas 3 h se ven como cualquier camión de ZL.
+  // Se marca antes de dibujar (y se recalcula en cada dibujo) para que no salgan dos veces cuando está prendido "fuera de planilla".
+  for(const f of MODEL.fuera){
+    const hz=k=>(f.per[k]&&f.per[k].done)||0;
+    f.zlAct=!!(f.pos&&!f.approx&&f.done.length&&hz('zl')>hz('rec')&&MODEL.W-Math.max(...f.done.map(d=>d.f))<=3*3600000);
+    if(f.zlAct)f.nombre=f.nombre.replace(/-\s*(ciemsa|rosado|polticor|baderey)\d+$/i,'').replace(/^Trasnportista/i,'Transportista');
+  }
+  if(UI.fuera&&!UI.filtro&&!sel)for(const f of MODEL.fuera)if(f.pos&&!f.zlAct)marker(f,cv('--off'),false,.85);
+  if(!UI.filtro&&!sel&&!UI.q)for(const f of MODEL.fuera)if(f.zlAct)marker(f,cv('--ok'),false,1);
   for(const p of sel?L2.filter(p=>p===sel):L2)marker(p,cv(grupoK(p)==='con'?'--ok':ST[p.st].c),   // en el mapa solo 4 colores: con tarea (verde), poca (amarillo), parado (violeta), sin tarea (rojo)
     ['sin_tarea','pocas','parado'].includes(p.st),sel&&sel!==p?.35:1);
   // Encuadre: en cada actualización se acerca o se aleja para que los recursos ocupen todo el mapa, con ~1 cm de margen
