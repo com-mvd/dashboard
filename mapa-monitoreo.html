@@ -397,18 +397,21 @@ function unidad(n){
   if((m=/^ROSADO\s*(\d+)/.exec(x)))return 'ROSADO'+m[1];
   if((m=/^(?:SA|SALIR ADELANTE)\s*-?\s*B\s*(\d+)/.exec(x)))return 'SAB'+m[1];
   if((m=/^(?:VCV|VOS CON VOZ)\s*-?\s*B\s*(\d+)/.exec(x)))return 'VCVB'+m[1];
+  // camiones de ZL contratados (15/12): "Trasnportista Ciemsa 2-Ciemsa2" / "CIEMSA 2 ZL - MATUTINO", "BADEREY ZL 1 - VESPERTINO", "POLTICOR 1-010"
+  // ("CIEMSA-042", sin número de unidad, sigue fuera de planilla)
+  if((m=/^(?:TRA[NS]+PORTISTA\s+)?(CIEMSA|BADEREY|POLTICOR)\s*(?:ZL\s*)?(\d+)/.exec(x)))return m[1]+m[2];
   if(/^(CAP|COM\s*-\s*FIDEICOMISO)\b/.test(x))return 'CAP';
   return '';
 }
-const EMPRESA={DG:'DG',DINALI:'DINALI',ROSADO:'ROSADO',SAB:'SALIR ADELANTE',VCVB:'VOS CON VOZ',CAP:'FIDEICOMISO'};
+const EMPRESA={DG:'DG',DINALI:'DINALI',ROSADO:'ROSADO',SAB:'SALIR ADELANTE',VCVB:'VOS CON VOZ',CIEMSA:'CIEMSA',BADEREY:'BADEREY',POLTICOR:'POLTICOR',CAP:'FIDEICOMISO'};
 const titulo=s=>s.toLowerCase().replace(/(^|\s)(\p{L})/gu,(a,b,c)=>b+c.toUpperCase());
 function nombreUnidad(u,n){
   const k=/^[A-Z]+/.exec(u)[0],num=u.slice(k.length);
   if(k==='DINALI'){const m=/^DINALI\s*\d+\s*(.*?)\s*(?:-\s*(?:MATUTINO|VESPERTINO|NOCTURNO))?\s*$/i.exec(String(n).trim());return 'DINALI '+num+(m&&m[1]?' · '+titulo(m[1]):'')}
-  return {DG:'DG '+num,ROSADO:'Rosado '+num,SAB:'Salir Adelante B'+num,VCVB:'Vos con Voz B'+num,CAP:'CAP (fideicomiso)'}[k]||u;
+  return {DG:'DG '+num,ROSADO:'Rosado '+num,SAB:'Salir Adelante B'+num,VCVB:'Vos con Voz B'+num,CIEMSA:'Ciemsa '+num,BADEREY:'Baderey '+num,POLTICOR:'Polticor '+num,CAP:'CAP (fideicomiso)'}[k]||u;
 }
 const TURNO_DEF={Matutino:[360,660],Vespertino:[780,1080],Nocturno:[1260,1590]};
-const cortoUnidad=u=>{const k=/^[A-Z]+/.exec(u)[0],num=u.slice(k.length);return ({SAB:'SA B',VCVB:'VCV B',DG:'DG ',DINALI:'DINALI ',ROSADO:'Rosado '}[k]||'')+num||'CAP'};
+const cortoUnidad=u=>{const k=/^[A-Z]+/.exec(u)[0],num=u.slice(k.length);return ({SAB:'SA B',VCVB:'VCV B',DG:'DG ',DINALI:'DINALI ',ROSADO:'Rosado ',CIEMSA:'Ciemsa ',BADEREY:'Baderey ',POLTICOR:'Polticor '}[k]||'')+num||'CAP'};
 /* Unidad de ZL que tiene tareas en la base pero no figura en la asistencia (p. ej. si la pestaña quedó sin historia,
    como pasó el 18/11/2026): se muestra igual, con el horario estándar del turno, y solo en los turnos en que tiene tareas. */
 function zlSinAsis(u,n,turno){
