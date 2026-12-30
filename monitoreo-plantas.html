@@ -89,6 +89,18 @@ h2{font-size:15px;font-weight:700}
 .filtros input,.filtros select{height:38px;font-size:14px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--campo);min-width:0;text-transform:none;letter-spacing:0;font-weight:500;color:var(--text)}
 /* La cantidad, a la altura de los desplegables (mismo alto, centrada) */
 .filtros .der{margin-left:auto;height:38px;display:flex;gap:8px;align-items:center}
+.filtros > .bt{height:38px;padding:0 14px}
+/* Ordenar por fecha: botón en el encabezado; la flecha marca la columna y el sentido en uso */
+.orden{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--campo);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}
+.orden:hover{border-color:#cfc9be;color:var(--text)}
+.orden.on{border-color:var(--azul);color:var(--azul)}
+/* Foto del momento */
+.foto-resumen{margin-top:14px;font-size:14px;font-weight:700}
+.foto-lugar{margin-top:14px}
+.foto-lugar h3{font-size:14px;font-weight:700}
+.foto-lugar .sub{margin-top:4px}
+.despues{margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);font-size:12.5px;line-height:1.5;color:var(--text2)}
+.despues span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .tabla{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{position:sticky;top:0;background:var(--f-gris);text-align:left;font-size:12px;font-weight:700;color:var(--text2);padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--border)}
@@ -109,13 +121,17 @@ td.obs{min-width:180px;max-width:320px;color:var(--text2)}
 .ventana .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .ventana .top h2{font-size:17px}
 .cerrar{border:0;background:none;font-size:24px;line-height:1;color:var(--text3);padding:2px 6px}
+
+label.l{display:block;font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.in{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--campo);outline:none}
+.in:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(27,63,116,.12)}
 .fx-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;cursor:pointer}
 .fx-btn .fx-ph{color:var(--text3)}
 .fx-btn svg{flex:0 0 auto;width:16px;height:16px;stroke:var(--text3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fx-btn.abierto{border-color:var(--azul);box-shadow:0 0 0 3px rgba(27,63,116,.12)}
 .filtros .fx-btn{height:38px;min-width:150px;font-size:14px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--campo);font-weight:500;color:var(--text);text-transform:none;letter-spacing:0}
 .fx-pop{position:fixed;z-index:1500;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:10px;font-size:14px;color:var(--text)}
-.fx-menu{max-height:290px;overflow-y:auto;padding:6px}
+.fx-menu{max-height:290px;overflow:hidden auto;scrollbar-gutter:stable;padding:6px}
 .fx-op{display:block;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:9px 11px;font-size:14px;font-weight:500;white-space:nowrap}
 .fx-op:hover{background:var(--f-gris)}
 .fx-op.on{background:var(--azul);color:#fff;font-weight:700}
@@ -132,9 +148,15 @@ td.obs{min-width:180px;max-width:320px;color:var(--text2)}
 .fx-dia.hoy{box-shadow:inset 0 0 0 1px var(--azul);color:var(--azul);font-weight:700}
 .fx-dia.on{background:var(--azul);color:#fff;font-weight:700;box-shadow:none}
 .fx-dia:disabled{opacity:.28;cursor:default}
+.fx-hora{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--linea)}
+.fx-hora span{font-size:11.5px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-right:auto}
+.fx-hora input{width:54px;height:38px;text-align:center;border:1px solid var(--border);border-radius:9px;background:var(--campo);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;outline:none}
+.fx-hora input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(27,63,116,.12)}
 .fx-pie{display:flex;gap:6px;margin-top:10px}
 .fx-pie button{flex:1;border:1px solid var(--border);background:var(--campo);border-radius:9px;padding:8px;font-size:13px;font-weight:600;color:var(--text2)}
 .fx-pie button:hover{background:var(--f-gris)}
+
+.fx-pie button.si{background:var(--azul);border-color:var(--azul);color:#fff}
 /* Aviso abajo */
 .aviso{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);background:#1A1714;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:1400}
 .aviso.error{background:var(--rojo)}
@@ -148,7 +170,7 @@ td.obs{min-width:180px;max-width:320px;color:var(--text2)}
 }
 [data-theme="dark"] .aviso{background:#ECEAE6;color:#1A1714}
 @media (max-width:600px){.filtros .der{margin-left:0}}
-[data-theme="dark"] .fx-op.on,[data-theme="dark"] .fx-dia.on{color:#14171b}
+[data-theme="dark"] .fx-op.on,[data-theme="dark"] .fx-dia.on,[data-theme="dark"] .fx-pie button.si{color:#14171b}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -182,16 +204,21 @@ td.obs{min-width:180px;max-width:320px;color:var(--text2)}
       <label>Hasta<input type="date" id="fHasta"></label>
       <label>Lugar<select id="fLugar"></select></label>
       <label>Empresa<select id="fEmpresa"></select></label>
+      <button type="button" class="bt" id="verFoto">Ver foto</button>
         <div class="der"><span class="sub" id="hCuenta"></span></div>
     </div>
     <div class="tabla"><table>
-      <thead><tr><th>Lugar</th><th>Caja</th><th>Fecha caja llena</th><th>Fecha pedido</th><th>Fecha realizado</th><th>Observaciones</th><th>Demora</th></tr></thead>
+      <thead><tr><th>Lugar</th><th>Caja</th><th data-orden="llena"><button type="button" class="orden">Fecha caja llena <span aria-hidden="true"></span></button></th><th data-orden="pedido"><button type="button" class="orden">Fecha pedido <span aria-hidden="true"></span></button></th><th data-orden="realizado"><button type="button" class="orden">Fecha realizado <span aria-hidden="true"></span></button></th><th>Observaciones</th><th>Demora</th></tr></thead>
       <tbody id="hFilas"></tbody>
     </table></div>
     <button type="button" class="mas" id="hMas" hidden>Ver más</button>
   </section>
 
   <section id="v-incidentes" aria-label="Incidentes" hidden>
+    <div class="filtros">
+      <label>Transportista<select id="fTransportista"><option value="">Todos</option></select></label>
+      <div class="der"><span class="sub" id="iCuenta"></span></div>
+    </div>
     <div class="tabla">
       <table aria-label="Incidentes de transportistas">
         <thead><tr><th scope="col">Incidente</th><th scope="col">Transportista</th><th scope="col">Fecha y hora</th><th scope="col">Observaciones</th><th scope="col">Foto</th></tr></thead>
@@ -208,6 +235,17 @@ td.obs{min-width:180px;max-width:320px;color:var(--text2)}
       <button type="button" class="cerrar" id="cerrarFoto" aria-label="Cerrar">×</button>
     </div>
     <img class="foto-incidente" id="fotoIncidente" alt="Foto del incidente">
+  </div>
+</div>
+<div class="fondo" id="fondoMomento" hidden>
+  <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="tituloMomento">
+    <div class="top">
+      <h2 id="tituloMomento">Ver foto</h2>
+      <button type="button" class="cerrar" id="cerrarMomento" aria-label="Cerrar">×</button>
+    </div>
+    <label class="l" for="iFoto">Fecha y hora</label>
+    <input class="in num" type="datetime-local" id="iFoto" required>
+    <div id="fotoRes" role="status"></div>
   </div>
 </div>
 <div class="aviso" id="aviso" hidden></div>
@@ -412,25 +450,33 @@ function fxSelect(sel) {
 }
 
 function fxFecha(inp) {
+  const conHora = inp.type === 'datetime-local', opcional = !inp.required;
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = ('fx-btn ' + inp.className).trim();
-  btn.setAttribute('aria-expanded', 'false');
   inp.type = 'hidden'; inp.after(btn);
   const pintar = () => {
     const v = inp.value;
-    btn.innerHTML = (v ? `<span class="num">${v.slice(8, 10)}/${v.slice(5, 7)}/${v.slice(0, 4)}</span>`
-      : '<span class="fx-ph">dd/mm/aaaa</span>') + FX_CAL;
+    btn.innerHTML = (v ? `<span class="num">${v.slice(8, 10)}/${v.slice(5, 7)}/${v.slice(0, 4)}${conHora ? ' ' + v.slice(11, 16) : ''}</span>`
+      : `<span class="fx-ph">${conHora ? 'dd/mm/aaaa --:--' : 'dd/mm/aaaa'}</span>`) + FX_CAL;
   };
   inp.addEventListener('input', pintar); pintar();
   btn.onclick = () => {
     if (fxAbierto && fxAbierto.btn === btn) return fxCerrar();
-    const hoy = ahora().slice(0, 10);
-    const sel = inp.value;
+    const ya = ahora(), hoy = ya.slice(0, 10);
+    let sel = inp.value.slice(0, 10), hh = (inp.value || ya).slice(11, 13), mm = (inp.value || ya).slice(14, 16);
     let a = +(sel || hoy).slice(0, 4), m = +(sel || hoy).slice(5, 7) - 1;
     const dos = n => String(n).padStart(2, '0');
     const iso = d => `${a}-${dos(m + 1)}-${dos(d)}`;
+    const guardar = () => { if (sel) { inp.value = conHora ? `${sel}T${hh}:${mm}` : sel; fxAvisar(inp); } };
     const pop = document.createElement('div');
     pop.className = 'fx-pop fx-cal';
+    const leerHora = () => {   // lo escrito en hora y minutos, corregido a 00-23 y 00-59
+      for (const [id, max] of [['fxH', 23], ['fxM', 59]]) {
+        const x = pop.querySelector('#' + id); if (!x) continue;
+        const v = dos(Math.min(max, Math.max(0, parseInt(x.value, 10) || 0)));
+        x.value = v; if (id === 'fxH') hh = v; else mm = v;
+      }
+    };
     const dibujarCal = () => {
       const primero = (new Date(Date.UTC(a, m, 1)).getUTCDay() + 6) % 7, dias = new Date(Date.UTC(a, m + 1, 0)).getUTCDate();
       let celdas = '<i></i>'.repeat(primero);
@@ -441,25 +487,23 @@ function fxFecha(inp) {
       pop.innerHTML = `<div class="fx-mes"><button type="button" class="fx-nav" data-n="-1" aria-label="Mes anterior">‹</button><b>${FX_MESES[m]} ${a}</b>`
         + `<button type="button" class="fx-nav" data-n="1" aria-label="Mes siguiente"${iso(1).slice(0, 7) >= hoy.slice(0, 7) ? ' disabled' : ''}>›</button></div>`
         + `<div class="fx-dias">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}${celdas}</div>`
-        + '<div class="fx-pie"><button type="button" data-p="borrar">Borrar</button></div>';
+        + (conHora ? `<div class="fx-hora"><span>Hora</span><input id="fxH" inputmode="numeric" maxlength="2" value="${hh}" aria-label="Hora"><b>:</b><input id="fxM" inputmode="numeric" maxlength="2" value="${mm}" aria-label="Minutos"></div>` : '')
+        + (opcional || conHora ? `<div class="fx-pie">${opcional ? '<button type="button" data-p="borrar">Borrar</button>' : ''}${conHora ? '<button type="button" class="si" data-p="listo">Listo</button>' : ''}</div>` : '');   // sin "Ahora"/"Hoy" (15/11, a pedido)
+      pop.querySelectorAll('.fx-hora input').forEach(x => {
+        x.onfocus = () => x.select();
+        x.onchange = () => { leerHora(); guardar(); };
+        x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); pop.querySelector('[data-p="listo"]').click(); } };
+      });
     };
     pop.onclick = e => {
       const n = e.target.closest('[data-n]'), d = e.target.closest('[data-f]'), p = e.target.closest('[data-p]');
-      if (n) {
-        m += +n.dataset.n;
-        if (m < 0) { m = 11; a--; }
-        if (m > 11) { m = 0; a++; }
-        dibujarCal();
-      } else if (d || p) {
-        inp.value = d ? d.dataset.f : '';
-        fxAvisar(inp);
-        fxCerrar();
-        btn.focus();
-      }
+      if (n) { m += +n.dataset.n; if (m < 0) { m = 11; a--; } if (m > 11) { m = 0; a++; } leerHora(); dibujarCal(); }
+      else if (d) { leerHora(); sel = d.dataset.f; guardar(); if (conHora) dibujarCal(); else fxCerrar(); }
+      else if (p && p.dataset.p === 'borrar') { inp.value = ''; fxAvisar(inp); fxCerrar(); }
+      else if (p && p.dataset.p === 'listo') { leerHora(); if (!sel) sel = hoy; guardar(); fxCerrar(); }
     };
     dibujarCal();
     fxAbrir(btn, pop);
-    btn.setAttribute('aria-expanded', 'true');
   };
 }
 
@@ -472,36 +516,127 @@ function llenarFiltros() {
 }
 const sinTildes = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // En el historial van solo los recambios ya cerrados (realizados); los pendientes están en En curso
+// De entrada, lo más nuevo arriba según la fecha y hora de realizado (15/11, a pedido). Los botones del encabezado
+// cambian la columna y el sentido (30/12); las filas sin esa fecha quedan siempre al final
+let orden = { campo: 'realizado', asc: false };
+function compararOrden(a, b) {
+  const x = ms(a[orden.campo]), y = ms(b[orden.campo]);
+  if (isNaN(x) || isNaN(y)) return isNaN(x) - isNaN(y) || b.id - a.id;
+  return (orden.asc ? x - y : y - x) || b.id - a.id;
+}
+document.querySelectorAll('th[data-orden]').forEach(th => th.querySelector('button').onclick = () => {
+  const campo = th.dataset.orden;
+  orden = { campo, asc: orden.campo === campo ? !orden.asc : false };
+  mostrar = POR_PAGINA; dibujarHistorial();
+});
+function dibujarOrden() {
+  document.querySelectorAll('th[data-orden]').forEach(th => {
+    const activa = th.dataset.orden === orden.campo, b = th.querySelector('button');
+    if (activa) th.setAttribute('aria-sort', orden.asc ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    b.classList.toggle('on', activa);
+    b.querySelector('span').textContent = !activa ? '↕' : orden.asc ? '↑' : '↓';
+    b.title = !activa ? 'Ordenar por esta fecha' : orden.asc ? 'Más viejo arriba. Tocá para invertir' : 'Más nuevo arriba. Tocá para invertir';
+  });
+}
 function filtrados() {
   const d = $('fDesde').value, h = $('fHasta').value, l = $('fLugar').value, em = $('fEmpresa').value;
   return recs.filter(r => r.estado === 'realizado' && (!d || r.pedido?.slice(0, 10) >= d) && (!h || r.pedido?.slice(0, 10) <= h)
     && (!l || r.lugar === l) && (!em || empresaDe(r.lugar, r.caja) === em))
-    // Lo más nuevo arriba según la fecha y hora de realizado (15/11, a pedido)
-    .sort((a, b) => ms(b.realizado) - ms(a.realizado) || b.id - a.id);
+    .sort(compararOrden);
 }
+// Demora: de caja llena a realizado (30/12, a pedido; antes, del pedido a realizado). Los registros sin una hora real de
+// caja llena (los viejos y los que la tienen asignada al migrar) siguen contando desde el pedido, y se aclara
+const llenaReal = r => r.llena && !r.llena_regularizada ? r.llena : '';
+const DESDE_PEDIDO = ' <span class="sub">(desde el pedido)</span>';
 function dibujarHistorial() {
   const f = filtrados();
+  dibujarOrden();
   $('hCuenta').textContent = f.length.toLocaleString('es-UY') + ' recambio' + (f.length === 1 ? '' : 's');
   const ver = f.slice(0, mostrar);
   $('hFilas').innerHTML = ver.length ? ver.map(r => {
-    const m = min(r.pedido, r.realizado);
+    const m = min(llenaReal(r) || r.pedido, r.realizado);
     return `<tr><td>${esc(r.lugar)}</td><td>${esc(r.caja)}</td>
       <td class="num">${fechaCajaLlena(r)}</td>
       <td class="num">${fLinda(r.pedido, true)}</td><td class="num">${fLinda(r.realizado, true)}</td>
-      <td class="obs">${esc(r.obs_realizado)}</td><td class="num${m >= HORAS_ROJO * 60 ? ' lenta' : ''}">${dur(m)}</td></tr>`;
+      <td class="obs">${esc(r.obs_realizado)}</td><td class="num${m >= HORAS_ROJO * 60 ? ' lenta' : ''}">${dur(m)}${llenaReal(r) ? '' : DESDE_PEDIDO}</td></tr>`;
   }).join('') : '<tr><td colspan="7" class="vacio">No hay recambios con esos filtros</td></tr>';
   $('hMas').hidden = f.length <= mostrar;
 }
 $('hMas').onclick = () => { mostrar += POR_PAGINA; dibujarHistorial(); };
+
+// ── Ver foto: cómo estaban las cajas en una fecha y hora (30/12) ───────────
+// Llena = ya se había llenado (o pedido) y todavía no se había hecho el recambio. No usa los filtros del historial.
+function fotoDe(momento) {
+  const t = ms(momento);
+  return recs.filter(r => r.estado === 'pendiente' || r.estado === 'realizado').map(r => {
+    const llena = ms(r.llena), pedido = ms(r.pedido);
+    return { r, desde: Math.min(isNaN(llena) ? Infinity : llena, isNaN(pedido) ? Infinity : pedido), pedida: pedido <= t };
+  }).filter(x => x.desde <= t && !(ms(x.r.realizado) <= t)).sort((a, b) => a.desde - b.desde || a.r.id - b.r.id);
+}
+// Lo que pasó después del momento elegido va aparte, para que no parezca que ya estaba pedido o vaciado
+function despues(r, pedida) {
+  const pasos = [];
+  if (!pedida && r.pedido) pasos.push(`Se pidió el <b class="num">${fLinda(r.pedido, true)}</b>`);
+  if (r.realizado) pasos.push(`Se vació el <b class="num">${fLinda(r.realizado, true)}</b>`);
+  else pasos.push(r.pedido ? 'Todavía no se vació' : 'Todavía no se pidió');
+  return pasos.map(x => `<div>${x}</div>`).join('');
+}
+const pintarMomento = () => {
+  const momento = $('iFoto').value;
+  if (ms(momento) > ms(ahora())) {
+    $('fotoRes').innerHTML = '<div class="vacio">Esa fecha y hora todavía no pasó.</div>';
+    return;
+  }
+  const lista = fotoDe(momento), pedidas = lista.filter(x => x.pedida).length;
+  const lugares = [...new Set([...LUGARES, ...lista.map(x => x.r.lugar)])];
+  $('fotoRes').innerHTML = `<p class="foto-resumen">${lista.length} ${lista.length === 1 ? 'caja llena' : 'cajas llenas'} · ${pedidas} con vaciado pedido · ${lista.length - pedidas} sin pedir</p>`
+    + lugares.map(l => {
+      const deLugar = lista.filter(x => x.r.lugar === l);
+      return `<div class="foto-lugar"><h3>${esc(l)}</h3>` + (deLugar.length ? deLugar.map(({ r, pedida }) => `
+        <div class="caja${pedida ? ' pend' : ' tarde'}"><div class="cab"><div class="nom">${esc(r.caja)}</div><span class="est">${pedida ? 'Vaciado pedido' : 'Sin pedir a esa hora'}</span></div>
+          <div class="det">Caja llena <b class="num">${fechaCajaLlena(r)}</b></div>
+          ${pedida ? `<div class="det">Pedido <b class="num">${fLinda(r.pedido, true)}</b></div>` : ''}
+          <div class="despues"><span>Después de esa hora</span>${despues(r, pedida)}</div></div>`).join('')
+        : '<p class="sub">Sin cajas llenas</p>') + '</div>';
+    }).join('');
+};
+$('iFoto').addEventListener('input', pintarMomento);
+$('verFoto').onclick = () => {
+  $('iFoto').value = ahora(); fxAvisar($('iFoto'));
+  $('fondoMomento').hidden = false;
+  document.body.style.overflow = 'hidden';
+};
+function cerrarMomento() { fxCerrar(); $('fondoMomento').hidden = true; document.body.style.overflow = ''; $('verFoto').focus(); }
+$('cerrarMomento').onclick = cerrarMomento;
+$('fondoMomento').onclick = e => { if (e.target === $('fondoMomento')) cerrarMomento(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fondoMomento').hidden) cerrarMomento(); });
 
 // ── Incidentes ─────────────────────────────────────────────────────────────
 function estadoIncidentes(texto) {
   $('incFilas').innerHTML = `<tr><td colspan="5" class="vacio" role="status">${esc(texto)}</td></tr>`;
 }
 
+// Transportistas con incidentes, el que tiene más arriba (30/12). Conserva el elegido al volver a leer
+function llenarTransportistas() {
+  const sel = $('fTransportista'), elegido = sel.value, cuenta = new Map();
+  for (const i of incidentes) cuenta.set(i.transportista, (cuenta.get(i.transportista) || 0) + 1);
+  const orden = [...cuenta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es', { sensitivity: 'base' }));
+  const nuevas = [new Option(`Todos (${incidentes.length})`, ''), ...orden.map(([nombre, n]) => new Option(`${nombre} (${n})`, nombre))];
+  // Se relee cada minuto: si la lista no cambió no se toca, para no cerrar el desplegable abierto
+  if (nuevas.map(o => o.text).join('\n') === [...sel.options].map(o => o.text).join('\n')) return;
+  if (fxAbierto?.btn.previousElementSibling === sel) fxCerrar();
+  sel.replaceChildren(...nuevas);
+  sel.value = cuenta.has(elegido) ? elegido : '';
+}
+$('fTransportista').addEventListener('change', dibujarIncidentes);
+
 function dibujarIncidentes() {
+  llenarTransportistas();
   if (!incidentes.length) return estadoIncidentes('Todavía no hay incidentes registrados.');
-  $('incFilas').innerHTML = incidentes.map(i => `<tr>
+  const elegido = $('fTransportista').value;
+  const lista = incidentes.filter(i => !elegido || i.transportista === elegido);
+  $('iCuenta').textContent = lista.length.toLocaleString('es-UY') + ' incidente' + (lista.length === 1 ? '' : 's');
+  $('incFilas').innerHTML = lista.map(i => `<tr>
     <td class="incidentes-texto">${esc(i.incidente)}</td>
     <td class="incidentes-texto">${esc(i.transportista)}</td>
     <td class="num incidentes-fecha">${fLinda(i.ocurrido, true)}</td>
@@ -563,6 +698,8 @@ async function iniciar() {
     llenarFiltros();
     $('v-historial').querySelectorAll('input[type=date]').forEach(fxFecha);
     $('v-historial').querySelectorAll('select').forEach(fxSelect);
+    fxFecha($('iFoto'));
+    fxSelect($('fTransportista'));
     dibujar();
     $('pagina').hidden = false;
     carga.hidden = true;
